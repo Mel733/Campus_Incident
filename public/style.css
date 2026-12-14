@@ -1,6 +1,3 @@
-html{
-    font-size: 100%;
-}
 body {
     font-family: system-ui, sans-serif;
     max-width: 640px;
@@ -8,6 +5,30 @@ body {
     padding: 0 16px;
     background: #1e293b;
     color: #f1f5f9;
+}
+
+a {
+    color: #f1f5f9;
+}
+
+h1 {
+    display: inline-block;
+    padding: 10px;
+    text-align: center;
+    background-color: #303030;
+    color: #ffffff;
+    border-left: 4px solid #facc15;
+}
+
+#titreConnexion {
+    background-color: #194fbc;
+    border-left: 10px solid #38bdf8;
+    margin-bottom: 16px;
+}
+
+#titreInscription {
+    background-color: #166534;
+    border-left: 10px solid #22c55e; /* ! corrigé */
 }
 
 .formulaire {
@@ -18,7 +39,6 @@ body {
     padding: 20px;
     border-top: 12px solid;
     border-image: repeating-linear-gradient(45deg, #facc15 0 12px, #1f2937 12px 24px) 12;
-
 }
 
 .formulaire > label {
@@ -39,38 +59,12 @@ body {
 .formulaire.connexion {
     border-image: none;
     border-top: 12px solid #38bdf8;
-   
 }
+
 .formulaire.inscription {
     border-image: none;
     border-top: 12px solid #22c55e;
-   
 }
-
-#titreInscription{
-  background-color: #166534;
-  border-left-color: 10px solid #22c55e;
-  color: #fff;
- 
-}
-
-#titreConnexion{
-  background-color: #194fbc; 
-  color: #fff;
-  border-left: 10px solid #38bdf8;
-}
-
-h1{
-  background-color: #303030; 
-  color: #ffffff;
-  border-left: 4px solid #facc15;
-}
-
-h1, #titreConnexion, #titreInscription{
-  display: inline-block;  
-  padding:10px ;
-}
-
 
 button {
     justify-self: start;
@@ -79,29 +73,29 @@ button {
     font-weight: 700;
     padding: 10px 18px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 12px;
     background: #facc15;
     color: black;
     cursor: pointer;
-    border-radius: 12px;
 }
 
-button.delete{
+button.delete {
     background-color: #b91c1c;
     color: #e2f6ea;
 }
 
-button:hover{
+button:hover {
     background: orange;
 }
 
 .erreur {
     color: #b91c1c;
     margin: 4px 0 0;
-    font-size: 1rem;
 }
 
 .flash {
+    width: fit-content;
+    margin: 0 0 16px;
     background: #e2f6ea;
     color: #14532d;
     padding: 10px 16px;
@@ -109,48 +103,48 @@ button:hover{
     font-weight: 600;
 }
 
-
-
-a{
-    color: #f1f5f9;
-
-}
-
-header{
-    margin: 0;
-    border-bottom: 5px solid #f1f5f9;
-}
-
 #menu {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin: 16px 0;
+    margin: 24px 0 16px;
+    padding-bottom: 16px;
+    border-bottom: 5px solid #f1f5f9;
+}
+
+#menu h1 {
+    margin: 0;
+    flex: 1;
 }
 
 #menu button {
     white-space: nowrap;
-    font-size: 1rem;
-    text-decoration: none;
     border: 5px solid #303030;
-    background: #facc15;
-    color: black;
     border-radius: 8px;
     padding: 8px 12px;
 }
-#menu button:hover{
-    background-color: orange;
+
+#conteneurMenu {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+    gap: 20px;
 }
 
 #conteneurMenu > h2 {
+    margin: 0;
     font-size: 18px;
     background: #334155;
     padding: 20px;
     border-radius: 8px;
     border-left: 4px solid #facc15;
+    text-align: center;
 }
 
+.menu {
+    font-size: 2rem;
+}
 
 .signalements {
     width: 700px;
@@ -163,48 +157,39 @@ header{
 }
 
 .signalements img {
-   height: 200px;
-   width: 200px;
+    height: 200px;
+    width: 200px;
 }
 
-.conteneur{
- display: flex;
- gap: 10px;
-}
-
-
-.statut, .lieu{
-    display: inline-block;  
-    padding: 10px 16px;
-    border-radius: 10px ;
-}
-
-
-.statut{
-   
-    background-color: #facc15;
-
-}
-
-#conteneurMenu{
+.conteneur {
     display: flex;
-    flex-direction: column;
-    margin-top: 100px;
-    gap: 20px;
+    gap: 10px;
 }
 
-.lieu{
+.statut, .lieu, .date, .categorie {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+}
+
+.statut {
+    background-color: #facc15;
+}
+
+.lieu {
     background-color: #3662b9;
 }
 
-.menu{
-    font-size: 2rem;
+
+
+.date{
+    background-color: #2e9e4c;
 }
 
-.description{
+
+.description {
     overflow-wrap: anywhere;
     border: 2px solid rgb(73, 71, 71);
     padding: 10px;
-    width: auto;
     border-radius: 10px;
 }

@@ -3,53 +3,64 @@ declare(strict_types=1);
 
 require __DIR__.'/../inc/config.php';
 
-$saisie = ['prenom'=>'', 'email'=>''];
-$erreurs = [];
+$saisie = ['prenom'=>'', 'email'=>'']; //tableau associatif avec valeurs vide
+$erreurs = [];//tableau vide
 
 if($_SERVER['REQUEST_METHOD']==='POST'){
-    verficationCsrf();
+    verificationCsrf();
 
     $saisie = [
-        'prenom' => trim($_POST['prenom'] ?? ''),
+        'prenom' => trim($_POST['prenom'] ?? ''),//on remplit le tableau avec les valeurs entrées
         'email'=> trim($_POST['email']??''),
     ];
 
-    $mdp = $_POST['mdp'] ??'';
+    $mdp = $_POST['mdp'] ??''; //les deux mdp qui doivent correspondre
     $confirmationMDP = $_POST['confirmationMDP'] ?? '';
 
-    if($saisie['prenom']===''|| mb_strlen($saisie['prenom'])>60){
-        $erreurs['prenom'] ="Vous devez indiquez avec maximum de 60 caractères";
+    if($saisie['prenom']===''|| mb_strlen($saisie['prenom'])>60){ //si c'est vide ou > 60 caractères
+        $erreurs['prenom'] ="Vous devez indiquer un prénom avec maximum de 60 caractères"; //on l'ajoute dans le tableau erreur
     }
 
     if(filter_var($saisie['email'], FILTER_VALIDATE_EMAIL)===false ||mb_strlen($saisie['email'])>180){
-        $erreurs['email']="Email invalide, votre email doit contenir maximum 180 caracteres";
+        //pareil mais si l'email est invalide ou >180 caractères
+        $erreurs['email']="Email invalide, votre email doit contenir maximum 180 caractères";
     }
 
     if(mb_strlen($mdp)<12){
-        $erreurs['mdp'] = "Votre mot de passe doit contenir minimum 12 caracteres";
+        //si le mdp est <12 caractères
+        $erreurs['mdp'] = "Votre mot de passe doit contenir minimum 12 caractères";
     } elseif(strlen($mdp)>72){
-        $erreurs['mdp'] = "Trop long, votre mot de passe ne doit pas dépasser 72 octects";
+        //si > 72 octets
+        $erreurs['mdp'] = "Trop long, votre mot de passe ne doit pas dépasser 72 octets";
     } elseif($confirmationMDP !== $mdp){
-        $erreurs['confirmationMDP'] = 'Les deux mots de passes ne correspondent pas';
+        //si les deux mdp ne correspondent pas
+        $erreurs['confirmationMDP'] = 'Les deux mots de passe ne correspondent pas';
     }
 
 
     if(!isset($erreurs['email'])){
+        //Si pas d'erreur niveau mail
         $requete =$pdo->prepare('SELECT id FROM membre WHERE email = :email ');
-        $requete->execute(['email'=> $saisie['email']]);
-        if($requete->fetch()!== false){
-            $erreurs['email'] = "Cette adress a déja lié a un compte";
+        //on fait une requête sql où on cherche une ligne avec l'email
+        $requete->execute(['email'=> $saisie['email']]); //On l'exécute avec l'email saisi
+        if($requete->fetch()!== false){ //si c'est pas false
+            $erreurs['email'] = "Cette adresse est déjà liée à un compte"; //erreur, un compte déjà lié
         }
     }
-    if($erreurs === []){
+    if($erreurs === []){ //si le tableau est vide
     $hachage = password_hash($mdp, PASSWORD_DEFAULT);
+    //on hache le mdp et on range dans une variable
     $requete = $pdo->prepare('INSERT INTO membre(prenom, email, mot_de_passe) VALUES(:prenom, :email, :mdp)');
+    //on prépare une requête pour ajouter le nouveau compte
     $requete->execute(['prenom'=>$saisie['prenom'], 'email'=> $saisie['email'], 'mdp'=>$hachage]);
-    $_SESSION['flash'] = 'Votre compte a été créer : Vous pouvez vous connecter';
+    //on l'exécute avec les données saisies et le hachage
+    $_SESSION['flash'] = 'Votre compte a été créé : Vous pouvez vous connecter';
+    //message flash
     header('Location:/connexion.php');
+    //redirection pour se connecter
     exit;
 }
-http_response_code(422);
+http_response_code(422); //sinon erreur 422
 }
 
 
@@ -65,10 +76,10 @@ http_response_code(422);
      <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1 id="titreInscription">Création de votre compte campus Incident</h1>
+    <h1 id="titreInscription">Création de votre compte Campus Incident</h1>
     <form method="post" class="formulaire inscription">
       <?= champsCsrf() ?>
-      <label for="prenom">Votre Prénom</label>
+      <label for="prenom">Votre prénom</label>
       <input id="prenom" name="prenom" value="<?= e($saisie['prenom']) ?>"autocomplete="given-name">
       <?php if(isset($erreurs['prenom'])): ?><p class="erreur"><?=  e($erreurs['prenom']) ?></p><?php endif; ?>
 
@@ -86,6 +97,6 @@ http_response_code(422);
          
             <button>Créer votre compte</button>
     </form>
-    <p>Vous avez déjà un compte ? <a href="connexion.php">Connectez vous</a></p>
+    <p>Vous avez déjà un compte ? <a href="connexion.php">Connectez-vous</a></p>
 </body>
 </html>

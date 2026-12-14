@@ -1,10 +1,12 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/../inc/config.php';   // la session, e(), le jeton CSRF et $pdo, la connexion à la base
-require __DIR__ . '/../inc/auth.php';     // exigerConnexion(), deconnecter()
+require __DIR__ . '/../inc/config.php';   
+require __DIR__ . '/../inc/auth.php';     
 
-connectionExiger();
+connectionExiger(); //on exige la connexion si l'user n'est pas connecté
+$flash =$_SESSION['flash'] ?? null; //récupère dans une variable le message flash s'il existe sinon null
+unset($_SESSION['flash']); //on l'enlève après
 ?>
 
 <!DOCTYPE html>
@@ -16,9 +18,11 @@ connectionExiger();
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <?php if ($flash !== null): ?><p class="flash"><?= e($flash) ?></p><?php endif; ?>
     <header id="menu">
         <h1 id="bienvenue">Bienvenue sur Campus Incident</h1>
         <form method="post" action="/deconnexion.php">
+            <!--Champ caché du csrf-->
              <?= champsCsrf() ?>
           <button>Se déconnecter</button>
         </form>

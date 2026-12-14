@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 ?>
-
+<!--Modèle du mail, les valeurs sont sécurisées avec la fonction e() qui évite les failles XSS et on affiche les valeurs du tableau $signalement et le prénom du membre-->
 <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; background: #ffffff; color: #1f2937; border: 2px solid #1f2937;">
     <div style="background: #1f2937; color: #ffffff; padding: 16px 20px; border-bottom: 8px solid #facc15;">
         <h1 style="margin: 0; font-size: 20px;">Nouveau signalement</h1>
