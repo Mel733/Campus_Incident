@@ -15,22 +15,37 @@ Ce site web, programmé en PHP, sert de répertoire au signalement de ces incide
 
 # Comment lancer le projet
 
-## Conditions : 
+## Conditions :
 
-- Avoir Mailpit
-- Lancer Mailpit avec : 
+- Avoir PHP, une base de données avec phpMyAdmin, et Mailpit
+
+## Les étapes, dans l'ordre :
+
+1. Lancer la base de données
+2. Dans phpMyAdmin, créer la base `campus`, puis importer le fichier `campus.sql`
+3. Créer un fichier `.env` à la racine du projet, avec ces 5 clés :
+
+```
+DB_HOST=
+DB_PORT=
+DB_NAME=
+DB_USER=
+DB_PASS=
+```
+
+4. Créer le dossier `photos` dans `public`
+5. Lancer Mailpit :
+
 ```powershell
 .\mailpit.exe
 ```
-- remplissez votre .env
-- phpMyAdmin pour importer les tables dans le fichier SQL
-- Lancer la base de données
 
-# Ensuite lancer cette ligne de commande :
+6. Dans un autre terminal, à la racine du projet, lancer le serveur :
 
 ```
 php -d SMTP=localhost -d smtp_port=1025 -S localhost:8000 -t public
 ```
 
-# Et voilà, vous pouvez utiliser Campus Incident
+7. Ouvrir http://localhost:8000 (les mails arrivent sur http://localhost:8025)
 
+# Et voilà, vous pouvez utiliser Campus Incident
