@@ -14,7 +14,7 @@ if(empty($_SESSION['csrf'])){
 }
 
 function champsCsrf():string{
-    return '<input type="hidden" name="csrf" value="' . e($_SESSION['crsf']) . '">';
+    return '<input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '">';
 }
 
 function verficationCsrf():void{

@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-use FontLib\Table\Type\head;
 
 function membreConnecter(): ?array{
     return $_SESSION['membre'] ?? null;

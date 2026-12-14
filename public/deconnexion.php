@@ -9,5 +9,5 @@ verficationCsrf();
 deconnecter();
 
 $_SESSION['flash'] = "Vous êtes déconnecté";
-header ('Location : /connexion.php');
+header ('Location: /connexion.php');
 exit;

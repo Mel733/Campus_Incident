@@ -30,7 +30,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     } elseif(strlen($mdp)>72){
         $erreurs['mdp'] = "Trop long, votre mot de passe ne doit pas dépasser 72 octects";
     } elseif($confirmationMDP !== $mdp){
-        $erreurs['confirmation'] = 'Les deux mots de passes ne correspondent pas';
+        $erreurs['confirmationMDP'] = 'Les deux mots de passes ne correspondent pas';
     }
 
 
@@ -43,16 +43,17 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     }
     if($erreurs === []){
     $hachage = password_hash($mdp, PASSWORD_DEFAULT);
-    $requete = $pdo->prepare('INSERT INTO membre(prenom, email, mot_de_passe) VALUES(:prenom, :email :mdp)');
+    $requete = $pdo->prepare('INSERT INTO membre(prenom, email, mot_de_passe) VALUES(:prenom, :email, :mdp)');
     $requete->execute(['prenom'=>$saisie['prenom'], 'email'=> $saisie['email'], 'mdp'=>$hachage]);
     $_SESSION['flash'] = 'Votre compte a été créer : Vous pouvez vous connecter';
-    header('Location :/connexion.php');
+    header('Location:/connexion.php');
     exit;
 }
+http_response_code(422);
 }
 
 
-http_response_code(422);
+
 ?>
 
 <!DOCTYPE html>
@@ -61,10 +62,11 @@ http_response_code(422);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Créer votre compte</title>
+     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>Création de votre compte campus Incident</h1>
-    <form method="post" class="formulaire">
+    <h1 id="titreInscription">Création de votre compte campus Incident</h1>
+    <form method="post" class="formulaire inscription">
       <?= champsCsrf() ?>
       <label for="prenom">Votre Prénom</label>
       <input id="prenom" name="prenom" value="<?= e($saisie['prenom']) ?>"autocomplete="given-name">
@@ -78,9 +80,9 @@ http_response_code(422);
         <input type="password" id="mdp" name="mdp" autocomplete="new-password">
         <?php if(isset($erreurs['mdp'])) : ?><p class="erreur"><?= e($erreurs['mdp']) ?></p><?php endif; ?>
 
-        <label for="confirmation">Veuillez confirmer votre mot de passe</label>
-        <input type="password" id="confirmation" name="confirmation" autocomplete="new-password">
-         <?php if(isset($erreurs['confirmation'])) : ?><p class="erreur"><?= e($erreurs['confirmation']) ?></p><?php endif; ?>
+        <label for="confirmationMDP">Veuillez confirmer votre mot de passe</label>
+        <input type="password" id="confirmationMDP" name="confirmationMDP" autocomplete="new-password">
+         <?php if(isset($erreurs['confirmationMDP'])) : ?><p class="erreur"><?= e($erreurs['confirmationMDP']) ?></p><?php endif; ?>
          
             <button>Créer votre compte</button>
     </form>
