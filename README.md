@@ -21,9 +21,8 @@ Ce site web, programmé en PHP, sert de répertoire au signalement de ces incide
 
 ## Les étapes, dans l'ordre :
 
-1. Lancer la base de données
-2. Dans phpMyAdmin, créer la base `campus`, puis importer le fichier `campus.sql`
-3. Créer un fichier `.env` à la racine du projet, avec ces 5 clés :
+1. Dans phpMyAdmin, créer la base `campus`, puis importer le fichier `campus.sql`
+2. Créer un fichier `.env` à la racine du projet, avec ces 5 clés :
 
 ```
 DB_HOST=
@@ -33,19 +32,19 @@ DB_USER=
 DB_PASS=
 ```
 
-4. Créer le dossier `photos` dans `public`
-5. Lancer Mailpit :
+3. Créer le dossier `photos` dans `public`
+4. Lancer Mailpit :
 
 ```powershell
 .\mailpit.exe
 ```
 
-6. Dans un autre terminal, à la racine du projet, lancer le serveur :
+5. Dans un autre terminal, à la racine du projet, lancer le serveur :
 
 ```
 php -d SMTP=localhost -d smtp_port=1025 -S localhost:8000 -t public
 ```
 
-7. Ouvrir http://localhost:8000 (les mails arrivent sur http://localhost:8025)
+6. Ouvrir http://localhost:8000 (les mails arrivent sur http://localhost:8025)
 
 # Et voilà, vous pouvez utiliser Campus Incident
